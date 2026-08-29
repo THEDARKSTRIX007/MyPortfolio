@@ -120,13 +120,13 @@ body {
 
 .reveal-name-container .logo-name {
   color: #000;
-  font-size: 3rem;
+  font-size: 4rem;
   letter-spacing: 2px;
 }
 
 .reveal-name-container .logo-title {
   color: #fff;
-  font-size: 1rem;
+  font-size: 1.5rem;
 }
 
 /* NEON CURSOR SPOTLIGHT */
@@ -868,8 +868,10 @@ body {
   transition: filter var(--transition-smooth);
 }
 
-.about-img-frame:hover .about-img {
+.about-img-frame:hover .about-img,
+.about-img-frame.is-in-view .about-img {
   filter: grayscale(0%) contrast(1.1);
+  box-shadow: 0 0 25px rgba(205, 75, 43, 0.25);
 }
 
 .about-paragraph {

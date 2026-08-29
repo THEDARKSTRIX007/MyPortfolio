@@ -251,6 +251,17 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // --- PROFILE IMAGE COLOR TRIGGER ON SCROLL ---
+  const aboutImgFrame = document.querySelector(".about-img-frame");
+  if (aboutImgFrame) {
+    ScrollTrigger.create({
+      trigger: aboutImgFrame,
+      start: "top 75%",
+      end: "bottom 25%",
+      toggleClass: { targets: aboutImgFrame, className: "is-in-view" },
+    });
+  }
+
   // --- 1-CLICK COPY EMAIL WITH TOAST FEEDBACK ---
   const copyEmailBtn = document.getElementById("copy-email-btn");
   const toastNotification = document.getElementById("toast-notification");
