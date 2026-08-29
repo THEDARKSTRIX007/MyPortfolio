@@ -11,15 +11,11 @@
   --text-main: #ffffff;
   --text-muted: #a0a0a0;
 
-  /* Minimal Dark Orange Accents */
   --accent-main: #CD4B2B;
-  /* Dark Orange */
   --accent-secondary: #ffffff;
-  /* White */
 
-  /* Fonts */
-  --font-heading: 'Plus Jakarta Sans', sans-serif;
-  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-heading: 'Manrope', sans-serif;
+  --font-body: 'Manrope', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
   --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
@@ -35,7 +31,6 @@
 
 html {
   scroll-behavior: auto;
-  /* Handled by GSAP if needed, but smooth scrolling is better disabled for scrub */
   font-size: 16px;
 }
 
@@ -202,6 +197,7 @@ body {
   text-decoration: none;
   display: flex;
   flex-direction: column;
+  z-index: 102;
 }
 
 .logo-name {
@@ -217,6 +213,10 @@ body {
   font-size: 0.75rem;
   color: var(--accent-main);
   margin-top: 0.2rem;
+}
+
+.mobile-resume-item {
+  display: none !important;
 }
 
 .nav-links {
@@ -239,6 +239,42 @@ body {
 .nav-links a:hover {
   color: var(--accent-main);
   text-shadow: 0 0 10px rgba(255, 159, 67, 0.5);
+}
+
+/* HAMBURGER ICON */
+.hamburger-icon {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 105;
+  padding: 0;
+}
+
+.hamburger-bar {
+  width: 100%;
+  height: 2px;
+  background-color: var(--text-main);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease;
+}
+
+.hamburger-icon.is-active .hamburger-bar:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+  background-color: var(--accent-main);
+}
+
+.hamburger-icon.is-active .hamburger-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger-icon.is-active .hamburger-bar:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+  background-color: var(--accent-main);
 }
 
 /* BUTTONS */
@@ -850,4 +886,162 @@ body {
 .contact-cards-grid {
   display: flex;
   gap: 1.5rem;
+}
+
+/* --- BENCHMARKS & VISUAL CHARTS --- */
+.benchmarks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.benchmark-card {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.benchmark-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.benchmark-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.benchmark-sub {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: block;
+  margin-top: 0.2rem;
+}
+
+.benchmark-badge {
+  background: rgba(205, 75, 43, 0.15);
+  color: var(--accent-main);
+  border: 1px solid var(--accent-main);
+  padding: 0.3rem 0.7rem;
+  border-radius: 50px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.chart-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.bar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.bar-track {
+  width: 100%;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 20px;
+  width: 0%;
+  transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fill-muted {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.fill-accent {
+  background: linear-gradient(90deg, #CD4B2B 0%, #FF9F43 100%);
+  box-shadow: 0 0 12px rgba(205, 75, 43, 0.5);
+}
+
+/* SKILLS DISTRIBUTION METERS */
+.skills-meters-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.meter-card {
+  padding: 1.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.meter-info {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.meter-val {
+  color: var(--accent-main);
+  font-weight: 700;
+}
+
+/* TOAST NOTIFICATION */
+.toast-notification {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: rgba(15, 15, 20, 0.95);
+  border: 1px solid var(--accent-main);
+  box-shadow: 0 10px 30px rgba(205, 75, 43, 0.3);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  padding: 0.9rem 1.5rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  z-index: 10000;
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.toast-notification.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.toast-icon {
+  color: var(--accent-main);
+  font-size: 1.1rem;
 }

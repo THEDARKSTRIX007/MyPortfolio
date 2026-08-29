@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
 
   <!-- FontAwesome Icons -->
@@ -57,19 +57,32 @@
   <header id="navbar">
     <nav class="nav-container">
       <a href="#hero" class="logo" id="nav-logo-target">
-        <!-- Logo content will be animated here by GSAP -->
+        <span class="logo-name">PRIYANSHU SINGH</span>
+        <span class="logo-title">JAVA FULL STACK DEV</span>
       </a>
-      <ul class="nav-links">
+      <ul class="nav-links" id="nav-links">
         <li><a href="#experience">EXPERIENCE</a></li>
         <li><a href="#projects">PROJECTS</a></li>
         <li><a href="#stack">TECH STACK</a></li>
         <li><a href="#about">ABOUT</a></li>
+        <li class="mobile-resume-item">
+          <a href="https://drive.google.com/file/d/1AiwpQi-du5VHG3As2dyECZokObHVetlH/view?usp=sharing" target="_blank"
+            class="btn btn-primary btn-sm neon-btn">
+            <i class="fa-solid fa-file-arrow-down"></i> RESUME
+          </a>
+        </li>
       </ul>
       <div class="nav-cta">
-        <a href="https://drive.google.com/file/d/1AiwpQi-du5VHG3As2dyECZokObHVetlH/view?usp=sharing" target="_blank" class="btn btn-primary btn-sm neon-btn">
+        <a href="https://drive.google.com/file/d/1AiwpQi-du5VHG3As2dyECZokObHVetlH/view?usp=sharing" target="_blank"
+          class="btn btn-primary btn-sm neon-btn">
           <i class="fa-solid fa-file-arrow-down"></i> RESUME
         </a>
       </div>
+      <button class="hamburger-icon" id="hamburger-toggle" aria-label="Toggle navigation menu">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
     </nav>
   </header>
 
@@ -298,7 +311,6 @@
         <span>CASSANDRA</span> <span class="bullet">&bull;</span>
         <span>LLAMA 3.3</span> <span class="bullet">&bull;</span>
         <span>NEO4J</span> <span class="bullet">&bull;</span>
-        <!-- REPEAT FOR INFINITE MOVIE MARQUEE -->
         <span>JAVA 17</span> <span class="bullet">&bull;</span>
         <span>SPRING BOOT</span> <span class="bullet">&bull;</span>
         <span>APACHE IOTDB</span> <span class="bullet">&bull;</span>
@@ -377,7 +389,10 @@
               fine-tuned for specialized domains.
             </p>
             <div class="contact-cards-grid mt-2">
-              <a href="mailto:singhvishal.vs60@gmail.com" class="btn btn-primary neon-btn">SEND EMAIL <i
+              <button id="copy-email-btn" class="btn btn-primary neon-btn" data-email="singhvishal.vs60@gmail.com">
+                <i class="fa-regular fa-copy"></i> COPY EMAIL
+              </button>
+              <a href="mailto:singhvishal.vs60@gmail.com" class="btn btn-secondary border-btn">SEND EMAIL <i
                   class="fa-solid fa-arrow-right"></i></a>
               <a href="https://www.linkedin.com/in/priyanshu-singh-b36144222/" target="_blank"
                 class="btn btn-secondary border-btn">LINKEDIN <i class="fa-solid fa-arrow-right"></i></a>
@@ -385,9 +400,144 @@
           </div>
         </div>
       </div>
+
+      <!-- ENGINEERING IMPACT BENCHMARKS -->
+      <div class="container fade-in-section" style="margin-top: 6rem;">
+        <div class="section-header">
+          <span class="section-subtitle">// EMPIRICAL RESULTS</span>
+          <h2 class="section-title">ENGINEERING BENCHMARKS</h2>
+        </div>
+        <div class="benchmarks-grid">
+
+          <div class="benchmark-card spotlight-card">
+            <div class="benchmark-header">
+              <div>
+                <h3 class="benchmark-title">Telemetry Storage Speedup</h3>
+                <span class="benchmark-sub">Apache IoTDB vs AWS Athena (Magnify BMS)</span>
+              </div>
+              <span class="benchmark-badge">4.7x Faster</span>
+            </div>
+            <div class="chart-container">
+              <div class="bar-group">
+                <div class="bar-label"><span>AWS Athena Baseline</span><span>5,200 ms</span></div>
+                <div class="bar-track">
+                  <div class="bar-fill fill-muted" style="width: 100%;"></div>
+                </div>
+              </div>
+              <div class="bar-group">
+                <div class="bar-label"><span>Apache IoTDB (Optimized)</span><span>1,100 ms</span></div>
+                <div class="bar-track">
+                  <div class="bar-fill fill-accent" data-width="21%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="benchmark-card spotlight-card">
+            <div class="benchmark-header">
+              <div>
+                <h3 class="benchmark-title">REST API Response Latency</h3>
+                <span class="benchmark-sub">Spring Boot Microservices Optimization</span>
+              </div>
+              <span class="benchmark-badge">37% Faster</span>
+            </div>
+            <div class="chart-container">
+              <div class="bar-group">
+                <div class="bar-label"><span>Legacy Endpoint Response</span><span>380 ms</span></div>
+                <div class="bar-track">
+                  <div class="bar-fill fill-muted" style="width: 100%;"></div>
+                </div>
+              </div>
+              <div class="bar-group">
+                <div class="bar-label"><span>Spring Boot Optimized API</span><span>240 ms</span></div>
+                <div class="bar-track">
+                  <div class="bar-fill fill-accent" data-width="63%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="benchmark-card spotlight-card">
+            <div class="benchmark-header">
+              <div>
+                <h3 class="benchmark-title">GenAI RAG Inference Cost</h3>
+                <span class="benchmark-sub">Dynamic Model Query Routing (LangChain)</span>
+              </div>
+              <span class="benchmark-badge">35% Cost Cut</span>
+            </div>
+            <div class="chart-container">
+              <div class="bar-group">
+                <div class="bar-label"><span>Direct Frontier Model Calls</span><span>$0.040 / req</span></div>
+                <div class="bar-track">
+                  <div class="bar-fill fill-muted" style="width: 100%;"></div>
+                </div>
+              </div>
+              <div class="bar-group">
+                <div class="bar-label"><span>Dynamic Router (LLaMA 3.3 + Bedrock)</span><span>$0.026 / req</span></div>
+                <div class="bar-track">
+                  <div class="bar-fill fill-accent" data-width="65%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CORE COMPETENCY METERS -->
+      <div class="container fade-in-section" style="margin-top: 6rem;">
+        <div class="section-header">
+          <span class="section-subtitle">// DOMAIN PROFICIENCY</span>
+          <h2 class="section-title">SYSTEM DISTRIBUTION</h2>
+        </div>
+        <div class="skills-meters-grid">
+          <div class="meter-card spotlight-card">
+            <div class="meter-info">
+              <span class="meter-label">Backend &amp; Microservices (Java 17 / Spring Boot)</span>
+              <span class="meter-val">95%</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill fill-accent" data-width="95%"></div>
+            </div>
+          </div>
+          <div class="meter-card spotlight-card">
+            <div class="meter-info">
+              <span class="meter-label">GenAI &amp; RAG Pipelines (LangChain, LLaMA 3.3, Bedrock)</span>
+              <span class="meter-val">90%</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill fill-accent" data-width="90%"></div>
+            </div>
+          </div>
+          <div class="meter-card spotlight-card">
+            <div class="meter-info">
+              <span class="meter-label">Telemetry &amp; Time-Series Systems (IoTDB, Cassandra)</span>
+              <span class="meter-val">88%</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill fill-accent" data-width="88%"></div>
+            </div>
+          </div>
+          <div class="meter-card spotlight-card">
+            <div class="meter-info">
+              <span class="meter-label">Databases &amp; Cloud (PostgreSQL, Neo4j, AWS, Docker)</span>
+              <span class="meter-val">85%</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill fill-accent" data-width="85%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
   </main>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-notification" class="toast-notification" aria-live="polite">
+    <i class="fa-solid fa-circle-check toast-icon"></i>
+    <span id="toast-message">Email copied to clipboard!</span>
+  </div>
 
   <script src="script.js"></script>
 </body>

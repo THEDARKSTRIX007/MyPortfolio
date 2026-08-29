@@ -32,6 +32,25 @@ document.addEventListener("DOMContentLoaded", () => {
   // Ensure scroll is enabled
   document.body.style.overflow = "auto";
 
+  // --- MOBILE MENU TOGGLE ---
+  const hamburgerToggle = document.getElementById("hamburger-toggle");
+  const navLinks = document.getElementById("nav-links");
+
+  if (hamburgerToggle && navLinks) {
+    hamburgerToggle.addEventListener("click", () => {
+      hamburgerToggle.classList.toggle("is-active");
+      navLinks.classList.toggle("is-active");
+    });
+
+    // Close mobile menu when any nav link is clicked
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        hamburgerToggle.classList.remove("is-active");
+        navLinks.classList.remove("is-active");
+      });
+    });
+  }
+
   // --- SCENE 0: SCROLL-DRIVEN SPLIT REVEAL ---
   const revealScreen = document.getElementById("reveal-screen");
   const splitTop = document.querySelector(".split-top");
@@ -54,7 +73,14 @@ document.addEventListener("DOMContentLoaded", () => {
         start: "top top",
         end: "+=400", // 400px scroll range for full split & name move
         scrub: 0.5,
-        invalidateOnRefresh: true
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          if (self.progress > 0.9) {
+            gsap.to(revealScreen, { autoAlpha: 0, duration: 0.2 });
+          } else {
+            gsap.to(revealScreen, { autoAlpha: 1, duration: 0.2 });
+          }
+        }
       }
     });
 
@@ -92,90 +118,122 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // --- RESPONSIVE GSAP ANIMATIONS VIA MATCHMEDIA ---
+  const mm = gsap.matchMedia();
 
-  // --- SCENE 1: HERO ZOOM PINNING ---
-  const heroTl = gsap.timeline({
-    scrollTrigger: {
-      trigger: ".hero-panel",
-      start: "top top",
-      end: "+=150%", // Scroll distance to complete animation
-      pin: true,
-      scrub: 1, // Smooth scrubbing
+  // Desktop Breakpoint (992px and up)
+  mm.add("(min-width: 992px)", () => {
+    // SCENE 1: HERO ZOOM PINNING
+    const heroTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: ".hero-panel",
+        start: "top top",
+        end: "+=150%",
+        pin: true,
+        scrub: 1,
+      }
+    });
+
+    heroTl.to(".hero-zoom-wrapper", {
+      scale: 4,
+      opacity: 0,
+      ease: "power2.inOut",
+      duration: 1
+    }, 0);
+
+    // Fade in second background (space/dust)
+    gsap.to("#bg-space", {
+      opacity: 1,
+      scrollTrigger: {
+        trigger: ".horizontal-panel",
+        start: "top bottom",
+        end: "top top",
+        scrub: 1,
+      }
+    });
+
+    // SCENE 2: EXPERIENCE HORIZONTAL SCROLL
+    const horizontalPanel = document.querySelector(".horizontal-panel");
+    const horizontalContainer = document.querySelector(".horizontal-scroll-container");
+
+    if (horizontalContainer && horizontalPanel) {
+      function getScrollAmount() {
+        let containerWidth = horizontalContainer.scrollWidth;
+        return -(containerWidth - window.innerWidth);
+      }
+
+      const tween = gsap.to(horizontalContainer, {
+        x: getScrollAmount,
+        ease: "none"
+      });
+
+      ScrollTrigger.create({
+        trigger: horizontalPanel,
+        start: "top top",
+        end: () => `+=${getScrollAmount() * -1}`,
+        pin: true,
+        animation: tween,
+        scrub: 1,
+        invalidateOnRefresh: true
+      });
+    }
+
+    // SCENE 3: PROJECTS HORIZONTAL SCROLL
+    const projectsPanel = document.querySelector(".projects-horizontal-panel");
+    const projectsContainer = document.querySelector(".projects-horizontal-container");
+
+    if (projectsContainer && projectsPanel) {
+      function getProjectsScrollAmount() {
+        let containerWidth = projectsContainer.scrollWidth;
+        return -(containerWidth - window.innerWidth);
+      }
+
+      const projectsTween = gsap.to(projectsContainer, {
+        x: getProjectsScrollAmount,
+        ease: "none"
+      });
+
+      ScrollTrigger.create({
+        trigger: projectsPanel,
+        start: "top top",
+        end: () => `+=${getProjectsScrollAmount() * -1}`,
+        pin: true,
+        animation: projectsTween,
+        scrub: 1,
+        invalidateOnRefresh: true
+      });
     }
   });
 
-  // Scale up the content massively like zooming into a movie title
-  heroTl.to(".hero-zoom-wrapper", {
-    scale: 4,
-    opacity: 0,
-    ease: "power2.inOut",
-    duration: 1
-  }, 0);
+  // Mobile & Tablet Breakpoint (< 992px)
+  mm.add("(max-width: 991px)", () => {
+    // Fade in space background on scroll
+    gsap.to("#bg-space", {
+      opacity: 1,
+      scrollTrigger: {
+        trigger: ".horizontal-panel",
+        start: "top 80%",
+        end: "top 20%",
+        scrub: 1,
+      }
+    });
 
-  // Fade in the second background (space/dust) while scrolling past hero
-  gsap.to("#bg-space", {
-    opacity: 1,
-    scrollTrigger: {
-      trigger: ".horizontal-panel",
-      start: "top bottom",
-      end: "top top",
-      scrub: 1,
-    }
+    // Cards entry animation on mobile
+    const mobileCards = gsap.utils.toArray(".horizontal-item:not(.spacer-item), .project-card-h");
+    mobileCards.forEach((card) => {
+      gsap.from(card, {
+        y: 40,
+        opacity: 0,
+        duration: 0.8,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: card,
+          start: "top 85%",
+          toggleActions: "play none none reverse"
+        }
+      });
+    });
   });
-
-  // --- SCENE 2: EXPERIENCE HORIZONTAL SCROLL ---
-  const horizontalPanel = document.querySelector(".horizontal-panel");
-  const horizontalContainer = document.querySelector(".horizontal-scroll-container");
-
-  if (horizontalContainer && horizontalPanel) {
-    // Calculate how far to move left: 
-    // Total width of container minus the width of the viewport
-    function getScrollAmount() {
-      let containerWidth = horizontalContainer.scrollWidth;
-      return -(containerWidth - window.innerWidth);
-    }
-
-    const tween = gsap.to(horizontalContainer, {
-      x: getScrollAmount,
-      ease: "none"
-    });
-
-    ScrollTrigger.create({
-      trigger: horizontalPanel,
-      start: "top top",
-      end: () => `+=${getScrollAmount() * -1}`, // Scroll distance equals the pixel width of the horizontal movement
-      pin: true,
-      animation: tween,
-      scrub: 1,
-      invalidateOnRefresh: true
-    });
-  }
-
-  // --- SCENE 3: PROJECTS HORIZONTAL SCROLL ---
-  const projectsPanel = document.querySelector(".projects-horizontal-panel");
-  const projectsContainer = document.querySelector(".projects-horizontal-container");
-
-  if (projectsContainer && projectsPanel) {
-    function getProjectsScrollAmount() {
-      let containerWidth = projectsContainer.scrollWidth;
-      return -(containerWidth - window.innerWidth);
-    }
-
-    const projectsTween = gsap.to(projectsContainer, {
-      x: getProjectsScrollAmount,
-      ease: "none"
-    });
-
-    ScrollTrigger.create({
-      trigger: projectsPanel,
-      start: "top top",
-      end: () => `+=${getProjectsScrollAmount() * -1}`,
-      pin: true,
-      animation: projectsTween,
-      scrub: 1,
-      invalidateOnRefresh: true
-    });
-  }
 
   // --- SCENE 4: STANDARD FADE INS ---
   const fadeSections = gsap.utils.toArray(".fade-in-section");
@@ -193,19 +251,57 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // --- 1-CLICK COPY EMAIL WITH TOAST FEEDBACK ---
+  const copyEmailBtn = document.getElementById("copy-email-btn");
+  const toastNotification = document.getElementById("toast-notification");
+  let toastTimeout;
+
+  if (copyEmailBtn && toastNotification) {
+    copyEmailBtn.addEventListener("click", () => {
+      const email = copyEmailBtn.getAttribute("data-email") || "singhvishal.vs60@gmail.com";
+
+      navigator.clipboard.writeText(email).then(() => {
+        toastNotification.classList.add("is-visible");
+
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastNotification.classList.remove("is-visible");
+        }, 2500);
+      }).catch((err) => {
+        console.error("Clipboard copy failed:", err);
+      });
+    });
+  }
+
+  // --- BENCHMARK & SKILL BAR FILL ANIMATIONS ON SCROLL ---
+  const barFills = gsap.utils.toArray(".bar-fill[data-width]");
+  barFills.forEach((fill) => {
+    const targetWidth = fill.getAttribute("data-width");
+    gsap.to(fill, {
+      width: targetWidth,
+      duration: 1.4,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: fill,
+        start: "top 90%",
+        toggleActions: "play none none reverse"
+      }
+    });
+  });
+
   // --- NAVBAR SMOOTH SCROLL FOR GSAP TRIGGERED SECTIONS ---
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener("click", function (e) {
       const targetId = this.getAttribute("href");
       if (!targetId || targetId === "#") return;
-      
+
       const targetElem = document.querySelector(targetId);
       if (!targetElem) return;
 
       e.preventDefault();
 
       let targetPos = targetElem.offsetTop;
-      
+
       // Check if target is a pinned ScrollTrigger element
       const triggers = ScrollTrigger.getAll();
       for (let st of triggers) {
@@ -223,3 +319,4 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 });
+
