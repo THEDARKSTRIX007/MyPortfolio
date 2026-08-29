@@ -1,375 +1,395 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Portfolio</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="mediaqueries.css" />
-  </head>
-  <body>
-    <nav id="desktop-nav">
-      <div class="logo">Priyanshu's Portfolio.</div>
-      <div>
-        <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Priyanshu Singh | Java Full Stack & GenAI Engineer</title>
+  <meta name="description"
+    content="Portfolio of Priyanshu Singh, Java Full Stack Developer with 3 years of experience building cloud-native microservices, IoT telemetry solutions, government platforms, and production GenAI systems." />
+
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="Priyanshu Singh | Java Full Stack & GenAI Engineer" />
+  <meta property="og:description"
+    content="Java Full Stack Developer with 3 years of experience shipping production backend services, cloud systems, and GenAI applications." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Flip.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="mediaqueries.css" />
+</head>
+
+<body>
+  <!-- PRELOADER REVEAL SCREEN -->
+  <div id="reveal-screen">
+    <div class="split-bg split-top"></div>
+    <div class="split-bg split-bottom"></div>
+    <div class="reveal-name-container" id="reveal-name-container">
+      <span class="logo-name">PRIYANSHU SINGH</span>
+      <span class="logo-title">JAVA FULL STACK DEV</span>
+    </div>
+  </div>
+
+  <!-- CINEMATIC FIXED BACKGROUNDS -->
+  <div class="fixed-bg bg-minimal-ascii" id="bg-silk"></div>
+  <div class="fixed-bg bg-minimal-rock" id="bg-space"></div>
+  <div class="vignette-overlay"></div>
+
+  <!-- NEON CURSOR SPOTLIGHT -->
+  <div id="cursor-glow"></div>
+
+  <!-- NAVIGATION BAR -->
+  <header id="navbar">
+    <nav class="nav-container">
+      <a href="#hero" class="logo" id="nav-logo-target">
+        <!-- Logo content will be animated here by GSAP -->
+      </a>
+      <ul class="nav-links">
+        <li><a href="#experience">EXPERIENCE</a></li>
+        <li><a href="#projects">PROJECTS</a></li>
+        <li><a href="#stack">TECH STACK</a></li>
+        <li><a href="#about">ABOUT</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="https://drive.google.com/file/d/1AiwpQi-du5VHG3As2dyECZokObHVetlH/view?usp=sharing" target="_blank" class="btn btn-primary btn-sm neon-btn">
+          <i class="fa-solid fa-file-arrow-down"></i> RESUME
+        </a>
       </div>
     </nav>
-    <nav id="hamburger-nav">
-      <div class="logo">Priyanshu Singh</div>
-      <div class="hamburger-menu">
-        <div class="hamburger-icon" onclick="toggleMenu()">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-        <div class="menu-links">
-          <li><a href="#about" onclick="toggleMenu()">About</a></li>
-          <li><a href="#experience" onclick="toggleMenu()">Experience</a></li>
-          <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
-          <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
-        </div>
-      </div>
-    </nav>
-    <section id="profile">
-      <div class="section__pic-container">
-        <img src="./assets/Profile.png" alt="Priyanshu Singh Profle Picture" />
-      </div>
-      <div class="section__text">
-        <p class="section__text__p1">Hey, I'm</p>
-        <h1 class="title">Priyanshu Singh</h1>
-        <p class="section__text__p2">Developer - Coder - Photographer.</p>
-        <div class="btn-container">
-          <button
-            class="btn btn-color-2"
-            onclick="window.open('./assets/Priyanshu_Resume.pdf')"
-          >
-            Download CV
-          </button>
-          <button class="btn btn-color-1" onclick="location.href='./#contact'">
-            Contact Info
-          </button>
-        </div>
-        <div id="socials-container">
-          <img
-            src="./assets/linkedin.png"
-            alt="My LinkedIn profile"
-            class="icon"
-            onclick="location.href='https://www.linkedin.com/in/priyanshu-singh-b36144222/'"
-          />
-          <img
-            src="./assets/github.png"
-            alt="My Github profile"
-            class="icon"
-            onclick="location.href='https://github.com/THEDARKSTRIX007'"
-          />
-        </div>
-      </div>
-    </section>
-    <section id="about">
-      <p class="section__text__p1">Get To Know More</p>
-      <h1 class="title">About Me</h1>
-      <div class="section-container">
-        <div class="section__pic-container">
-          <img
-            src="./assets/AboutPic.png"
-            alt="Profile picture"
-            class="about-pic"
-          />
-        </div>
-        <div class="about-details-container">
-          <div class="about-containers">
-            <div class="details-container">
-              <img
-                src="./assets/experience.png"
-                alt="Experience icon"
-                class="icon"
-              />
-              <h3>Experience</h3>
-              <p>Fresher in IT <br />Software Development</p>
+  </header>
+
+  <main id="main-content">
+
+    <!-- SCENE 1: HERO (PINNED ZOOM) -->
+    <section id="hero" class="panel hero-panel">
+      <div class="hero-zoom-wrapper" id="hero-zoom-wrapper">
+        <div class="hero-content">
+          <div class="hero-badge animate-pulse-badge">
+            <span class="pulse-dot"></span> JAVA FULL STACK &bull; 3 YEARS EXP &bull; PRODUCTION SYSTEMS
+          </div>
+          <h1 class="hero-title" id="hero-title-main">
+            ENGINEERING <span class="neon-text">CLOUD MICROSERVICES</span><br />&amp; <span class="neon-text-alt">GENAI
+              SYSTEMS</span>
+          </h1>
+          <p class="hero-description" id="hero-desc">
+            Full Stack Developer specializing in Java 8/11/17/21, Spring Boot, microservices, time-series telemetry
+            (Apache IoTDB), cloud infrastructure (AWS/GCP), and production GenAI pipelines. Scaling systems to 100K+
+            users across 20+ countries.
+          </p>
+
+          <div class="hero-actions" id="hero-actions">
+            <a href="https://github.com/THEDARKSTRIX007" target="_blank" class="btn btn-icon neon-icon"
+              aria-label="GitHub Profile">
+              <i class="fa-brands fa-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/priyanshu-singh-b36144222/" target="_blank"
+              class="btn btn-icon neon-icon" aria-label="LinkedIn Profile">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+          </div>
+
+          <!-- KEY METRICS BANNER -->
+          <div class="hero-metrics" id="hero-metrics">
+            <div class="metric-card spotlight-card">
+              <div class="metric-value counter">3+ YRS</div>
+              <div class="metric-label">Industry Experience</div>
             </div>
-            <div class="details-container">
-              <img
-                src="./assets/education.png"
-                alt="Education icon"
-                class="icon"
-              />
-              <h3>Education</h3>
-              <p> Bachelors Degree<br />In Electronics & Communication</p>
+            <div class="metric-card spotlight-card">
+              <div class="metric-value counter">75+</div>
+              <div class="metric-label">REST APIs Delivered</div>
+            </div>
+            <div class="metric-card spotlight-card">
+              <div class="metric-value counter">100K+</div>
+              <div class="metric-label">Users Served</div>
+            </div>
+            <div class="metric-card spotlight-card">
+              <div class="metric-value counter">20+</div>
+              <div class="metric-label">Countries Deployed</div>
             </div>
           </div>
-          <div class="text-container">
-            <p>
-              Passionate software developer with a hunger for learning and a drive to create innovative solutions that make a difference.
-              I am a recent graduate with an ECE degree and a strong foundation in electronics and computer engineering. 
-              Eager to embark on a journey of continuous growth and exploration in the world of software development.
-              My focus is on building clean, efficient, and user-friendly applications that solve real-world problems. 
-              I am excited to collaborate with teams that share my vision for pushing the boundaries of technology.
+        </div>
+      </div>
+      <div class="scroll-indicator" id="scroll-indicator">
+        SCROLL TO EXPLORE <br />
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+    </section>
+
+    <!-- SCENE 2: EXPERIENCE (HORIZONTAL SCROLL) -->
+    <section id="experience" class="panel horizontal-panel">
+      <div class="horizontal-header" id="exp-header">
+        <span class="section-subtitle">// CAREER TRACK</span>
+        <h2 class="section-title">PROFESSIONAL EXPERIENCE</h2>
+      </div>
+
+      <div class="horizontal-scroll-container" id="horizontal-container">
+        <!-- CARD 1: DAIKIN -->
+        <div class="horizontal-item spotlight-card exp-card">
+          <div class="timeline-header">
+            <div>
+              <span class="company-name">DAIKIN INDIA &ndash; CONSERVE IT</span>
+              <h3 class="role-title">Full Stack Developer</h3>
+            </div>
+            <div class="role-meta">
+              <span class="badge badge-current">CURRENT ROLE</span>
+              <span class="role-period">Feb 2026 &ndash; Present</span>
+            </div>
+          </div>
+          <div class="timeline-body">
+            <p class="role-summary">Engineering backend microservices for Magnify BMS deployed across 20+ countries.</p>
+            <ul class="achievement-list">
+              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> <strong>Telemetry Storage:</strong> Apache IoTDB
+                replacing AWS Athena, accelerating queries 2&ndash;5x.</li>
+              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> <strong>Cloud Architecture:</strong> 10+ Spring Boot
+                REST APIs with Neo4j &amp; PostgreSQL on AWS ECS/EC2.</li>
+              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> <strong>GenAI Workflows:</strong> LangChain with AWS
+                Bedrock for energy optimization.</li>
+            </ul>
+            <div class="tech-tags">
+              <span class="tag">Java 17</span><span class="tag">Spring Boot</span><span class="tag">Apache
+                IoTDB</span><span class="tag">AWS Bedrock</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2: VASSARLABS -->
+        <div class="horizontal-item spotlight-card exp-card">
+          <div class="timeline-header">
+            <div>
+              <span class="company-name">VASSARLABS</span>
+              <h3 class="role-title">Full Stack Developer</h3>
+            </div>
+            <div class="role-meta">
+              <span class="role-period">Dec 2023 &ndash; Jan 2026</span>
+              <span class="role-location">Hyderabad, India</span>
+            </div>
+          </div>
+          <div class="timeline-body">
+            <p class="role-summary">Engineered systems for government platforms and enterprise clients.</p>
+            <ul class="achievement-list">
+              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> <strong>API Development:</strong> 40+ REST APIs (Spring
+                Boot), cutting response time by 18%.</li>
+              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> <strong>GenAI Systems:</strong> LangChain &amp; RAG
+                chatbots benchmarking OpenAI/Anthropic.</li>
+              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> <strong>DevOps:</strong> Reduced incidents by 20% via
+                JUnit/Mockito &amp; Docker/Jenkins.</li>
+            </ul>
+            <div class="tech-tags">
+              <span class="tag">Java 11</span><span class="tag">Angular</span><span class="tag">LangChain</span><span
+                class="tag">PostgreSQL</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SPACER FOR SMOOTH HORIZONTAL EXIT -->
+        <div class="horizontal-item spacer-item"></div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: PROJECTS (HORIZONTAL) -->
+    <section id="projects" class="panel horizontal-panel projects-horizontal-panel">
+      <div class="section-header fixed-header">
+        <span class="section-subtitle">// WHAT I'VE BUILT</span>
+        <h2 class="section-title">PROJECTS</h2>
+      </div>
+
+      <div class="horizontal-scroll-container projects-horizontal-container">
+
+        <!-- PROJECT 1 -->
+        <div class="horizontal-card project-card-h spotlight-card">
+          <div class="project-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> FEATURED GENAI SYSTEM</div>
+          <div class="project-main-info">
+            <h3 class="project-title">AgriGenAI Chatbot &bull; Digital Farm Assistant</h3>
+            <p class="project-subtitle">Production GenAI chatbot providing real-time agricultural guidance</p>
+            <div class="project-highlights">
+              <div class="p-stat"><span class="p-stat-val">5,000+</span><span class="p-stat-lbl">Daily Farmers</span>
+              </div>
+              <div class="p-stat"><span class="p-stat-val">~30%</span><span class="p-stat-lbl">Cost Cut</span></div>
+              <div class="p-stat"><span class="p-stat-val">&lt;2s</span><span class="p-stat-lbl">Latency</span></div>
+            </div>
+            <div class="project-description">
+              <p>Designed an end-to-end LangChain + RAG chatbot. Fine-tuned LLaMA 3.3 using LoRA/qLoRA. Implemented
+                dynamic query routing across frontier models (OpenAI, Anthropic, AWS Bedrock) cutting total inference
+                costs by 30%.</p>
+            </div>
+            <div class="project-tech-stack">
+              <span class="tech-pill">Python</span><span class="tech-pill">LangChain</span><span class="tech-pill">LLaMA
+                3.3</span><span class="tech-pill">AWS Bedrock</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 2 -->
+        <div class="horizontal-card project-card-h spotlight-card">
+          <div class="project-badge"><i class="fa-solid fa-database"></i> STATEWIDE GIS &amp; BACKEND</div>
+          <div class="project-main-info">
+            <h3 class="project-title">APAIMS 2.0 &bull; Govt of Andhra Pradesh</h3>
+            <p class="project-subtitle">Scalable backend and GIS platform for statewide agricultural data</p>
+            <div class="project-highlights">
+              <div class="p-stat"><span class="p-stat-val">50M+</span><span class="p-stat-lbl">Records</span></div>
+              <div class="p-stat"><span class="p-stat-val">35+</span><span class="p-stat-lbl">REST APIs</span></div>
+              <div class="p-stat"><span class="p-stat-val">25%</span><span class="p-stat-lbl">Latency Cut</span></div>
+            </div>
+            <div class="project-description">
+              <p>Built 35+ REST APIs using Spring Boot. Designed partitioning for 50M+ records utilizing Cassandra for
+                telemetry and PostgreSQL for relational data. Architected 20+ GeoServer GIS layers.</p>
+            </div>
+            <div class="project-tech-stack">
+              <span class="tech-pill">Spring Boot</span><span class="tech-pill">PostgreSQL</span><span
+                class="tech-pill">Cassandra</span><span class="tech-pill">GeoServer</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 3 -->
+        <div class="horizontal-card project-card-h spotlight-card">
+          <div class="project-badge"><i class="fa-solid fa-users"></i> ENTERPRISE WEB PORTAL</div>
+          <div class="project-main-info">
+            <h3 class="project-title">Kerala Krishihub &bull; Govt of Kerala</h3>
+            <p class="project-subtitle">Web platform serving 100,000+ farmers and agricultural officials</p>
+            <div class="project-highlights">
+              <div class="p-stat"><span class="p-stat-val">100K+</span><span class="p-stat-lbl">Users</span></div>
+              <div class="p-stat"><span class="p-stat-val">4</span><span class="p-stat-lbl">RBAC Roles</span></div>
+              <div class="p-stat"><span class="p-stat-val">40+</span><span class="p-stat-lbl">APIs Integrated</span>
+              </div>
+            </div>
+            <div class="project-description">
+              <p>Engineered a government-backed E-Marketplace. Implemented role-based authentication with 4 distinct
+                user permission tiers, created 50+ dynamic data grid tables, and optimized frontend rendering.</p>
+            </div>
+            <div class="project-tech-stack">
+              <span class="tech-pill">Spring Boot</span><span class="tech-pill">Angular</span><span
+                class="tech-pill">TypeScript</span><span class="tech-pill">HTML5/CSS3</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SPACER -->
+        <div class="horizontal-item spacer-item"></div>
+      </div>
+    </section>
+
+    <!-- ENDLESS TICKER MARQUEE REEL -->
+    <div class="marquee-wrapper">
+      <div class="marquee-track">
+        <span>JAVA 17</span> <span class="bullet">&bull;</span>
+        <span>SPRING BOOT</span> <span class="bullet">&bull;</span>
+        <span>APACHE IOTDB</span> <span class="bullet">&bull;</span>
+        <span>AWS BEDROCK</span> <span class="bullet">&bull;</span>
+        <span>LANGCHAIN &amp; RAG</span> <span class="bullet">&bull;</span>
+        <span>POSTGRESQL</span> <span class="bullet">&bull;</span>
+        <span>DOCKER</span> <span class="bullet">&bull;</span>
+        <span>REACT &amp; ANGULAR</span> <span class="bullet">&bull;</span>
+        <span>CASSANDRA</span> <span class="bullet">&bull;</span>
+        <span>LLAMA 3.3</span> <span class="bullet">&bull;</span>
+        <span>NEO4J</span> <span class="bullet">&bull;</span>
+        <!-- REPEAT FOR INFINITE MOVIE MARQUEE -->
+        <span>JAVA 17</span> <span class="bullet">&bull;</span>
+        <span>SPRING BOOT</span> <span class="bullet">&bull;</span>
+        <span>APACHE IOTDB</span> <span class="bullet">&bull;</span>
+        <span>AWS BEDROCK</span> <span class="bullet">&bull;</span>
+        <span>LANGCHAIN &amp; RAG</span> <span class="bullet">&bull;</span>
+        <span>POSTGRESQL</span> <span class="bullet">&bull;</span>
+        <span>DOCKER</span> <span class="bullet">&bull;</span>
+        <span>REACT &amp; ANGULAR</span> <span class="bullet">&bull;</span>
+        <span>CASSANDRA</span> <span class="bullet">&bull;</span>
+        <span>LLAMA 3.3</span> <span class="bullet">&bull;</span>
+        <span>NEO4J</span> <span class="bullet">&bull;</span>
+      </div>
+    </div>
+
+    <!-- SCENE 4: TECH STACK & ABOUT (STANDARD SCROLL WITH FADE-INS) -->
+    <section id="stack" class="panel stack-about-panel">
+      <div class="container fade-in-section">
+        <div class="section-header">
+          <span class="section-subtitle">// TECHNICAL TOOLKIT</span>
+          <h2 class="section-title">ENGINEERING STACK</h2>
+        </div>
+        <div class="stack-grid">
+          <div class="stack-card spotlight-card">
+            <div class="stack-card-header">
+              <i class="fa-solid fa-server stack-icon"></i>
+              <h3>Backend &amp; APIs</h3>
+            </div>
+            <ul class="stack-list">
+              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> Java (8, 11, 17, 21), Spring Boot</li>
+              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> RESTful APIs, Hibernate/JPA</li>
+              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> Keycloak IAM, GeoServer</li>
+            </ul>
+          </div>
+          <div class="stack-card spotlight-card">
+            <div class="stack-card-header">
+              <i class="fa-solid fa-brain stack-icon"></i>
+              <h3>GenAI &amp; AI Systems</h3>
+            </div>
+            <ul class="stack-list">
+              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> LangChain, RAG Architecture</li>
+              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> LLaMA 3.3 Fine-tuning</li>
+              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> AWS Bedrock, OpenAI APIs</li>
+            </ul>
+          </div>
+          <div class="stack-card spotlight-card">
+            <div class="stack-card-header">
+              <i class="fa-solid fa-database stack-icon"></i>
+              <h3>Databases &amp; Cloud</h3>
+            </div>
+            <ul class="stack-list">
+              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> PostgreSQL, Apache IoTDB</li>
+              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> Cassandra, Neo4j, Pinecone</li>
+              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> AWS (EKS, S3, ECS, EC2), Docker</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="about" class="container fade-in-section" style="margin-top: 8rem;">
+        <div class="about-wrapper">
+          <div class="about-image-container">
+            <div class="about-img-frame spotlight-card">
+              <img src="./assets/Profile.png" alt="Priyanshu Singh Professional Photo" class="about-img" />
+            </div>
+          </div>
+          <div class="about-text-container">
+            <span class="section-subtitle">// BACKGROUND</span>
+            <h2 class="section-title">ABOUT PRIYANSHU</h2>
+            <p class="about-paragraph">
+              I am a <strong>Java Full Stack Developer</strong> with 3 years of industry experience engineering
+              production backend services, cloud-native microservices, data modeling, and GenAI integrations.
             </p>
-          </div>
-        </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#experience'"
-      />
-    </section>
-    <section id="experience">
-      <p class="section__text__p1">Explore My</p>
-      <h1 class="title">Experience</h1>
-      <div class="experience-details-container">
-        <div class="about-containers">
-          <div class="details-container">
-            <h2 class="experience-sub-title">Languages</h2>
-            <div class="article-container">
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>JAVA</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Python</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>C++</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Kotlin</h3>
-                  <p>Basic</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>PHP</h3>
-                  <p>Basic</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>HTML & CSS</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-            </div>
-          </div>
-          <div class="details-container">
-            <h2 class="experience-sub-title">Tools & Frameworks</h2>
-            <div class="article-container">
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Android Studio</h3>
-                  <p>Basic</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>React Js</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Django</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Git & Github</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
+            <p class="about-paragraph">
+              My work spans IoT Building Management Systems deployed across 20+ countries, government agricultural
+              platforms serving over 100,000 registered users, GIS mapping layers, and production LLM pipelines
+              fine-tuned for specialized domains.
+            </p>
+            <div class="contact-cards-grid mt-2">
+              <a href="mailto:singhvishal.vs60@gmail.com" class="btn btn-primary neon-btn">SEND EMAIL <i
+                  class="fa-solid fa-arrow-right"></i></a>
+              <a href="https://www.linkedin.com/in/priyanshu-singh-b36144222/" target="_blank"
+                class="btn btn-secondary border-btn">LINKEDIN <i class="fa-solid fa-arrow-right"></i></a>
             </div>
           </div>
         </div>
       </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#projects'"
-      />
     </section>
-    <section id="projects">
-      <p class="section__text__p1">Browse My Recent</p>
-      <h1 class="title">Projects</h1>
-      <div class="experience-details-container">
-        <div class="about-containers">
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project-1.png"
-                alt="Project 1"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Disease Predction System</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/THEDARKSTRIX007/Disease-Prediction-System'"
-              >
-                Github
-             
-            </div>
-          </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project-2.png"
-                alt="Project 2"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Ecommerce Website Responsive</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/THEDARKSTRIX007/InteractiveShoppingWebsite'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://thedarkstrix007.github.io/InteractiveShoppingWebsite/'"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project-3.png"
-                alt="Project 3"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Email Validator Website</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/THEDARKSTRIX007/Mail-Validate'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://thedarkstrix007.github.io/Mail-Validate/'"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#contact'"
-      />
-    </section>
-    <section id="contact">
-      <p class="section__text__p1">Get in Touch</p>
-      <h1 class="title">Contact Me</h1>
-      <div class="contact-info-upper-container">
-        <div class="contact-info-container">
-          <img
-            src="./assets/email.png"
-            alt="Email icon"
-            class="icon contact-icon email-icon"
-          />
-          <p><a href="mailto:singhvishal.vs60@gmail.com">Gmail</a></p>
-        </div>
-        <div class="contact-info-container">
-          <img
-            src="./assets/linkedin.png"
-            alt="LinkedIn icon"
-            class="icon contact-icon"
-          />
-          <p><a href="https://www.linkedin.com/in/priyanshu-singh-b36144222/">LinkedIn</a></p>
-        </div>
-      </div>
-    </section>
-    <footer>
-      <nav>
-        <div class="nav-links-container">
-          <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </div>
-      </nav>
-      <p>Copyright &#169; 2023 Priyanshu. All Rights Reserved.</p>
-    </footer>
-    <script src="script.js"></script>
-  </body>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
 </html>

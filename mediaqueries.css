@@ -1,103 +1,152 @@
-@media screen and (max-width: 1400px) {
-  #profile {
-    height: 83vh;
-    margin-bottom: 6rem;
-  }
-  .about-containers {
-    flex-wrap: wrap;
-  }
-  #contact,
-  #projects {
-    height: fit-content;
-  }
-}
+/* MEDIA QUERIES FOR RESPONSIVE DESIGN */
 
 @media screen and (max-width: 1200px) {
-  #desktop-nav {
-    display: none;
+  .hero-title {
+    font-size: 2.75rem;
   }
-  #hamburger-nav {
-    display: flex;
-  }
-  #experience,
-  .experience-details-container {
-    margin-top: 2rem;
-  }
-  #profile,
-  .section-container {
-    display: block;
-  }
-  .arrow {
-    display: none;
-  }
-  section,
-  .section-container {
-    height: fit-content;
-  }
-  section {
-    margin: 0 5%;
-  }
-  .section__pic-container {
-    width: 275px;
-    height: 275px;
-    margin: 0 auto 2rem;
-  }
-  .about-containers {
-    margin-top: 0;
+
+  .stack-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media screen and (max-width: 600px) {
-  #contact,
-  footer {
-    height: 40vh;
+@media screen and (max-width: 992px) {
+
+  .nav-links,
+  .nav-cta {
+    display: none;
   }
-  #profile {
-    height: 83vh;
-    margin-bottom: 0;
+
+  .hamburger-icon {
+    display: flex;
   }
-  article {
-    font-size: 1rem;
+
+  .hero-title {
+    font-size: 2.5rem;
   }
-  footer nav {
-    height: fit-content;
-    margin-bottom: 2rem;
+
+  .hero-metrics {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
   }
-  .about-containers,
-  .contact-info-upper-container,
-  .btn-container {
-    flex-wrap: wrap;
-  }
-  .contact-info-container {
-    margin: 0;
-  }
-  .contact-info-container p,
-  .nav-links li a {
-    font-size: 1rem;
-  }
-  .experience-sub-title {
-    font-size: 1.25rem;
-  }
-  .logo {
-    font-size: 1.5rem;
-  }
-  .nav-links {
-    flex-direction: column;
-    gap: 0.5rem;
+
+  .about-wrapper {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
     text-align: center;
   }
-  .section__pic-container {
-    width: auto;
-    height: 46vw;
+
+  .about-image-container {
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .about-text-container .section-subtitle,
+  .about-text-container .section-title {
+    text-align: center;
+  }
+
+  .contact-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .hero-section {
+    padding-top: 130px;
+    min-height: auto;
+  }
+
+  .hero-title {
+    font-size: 2.15rem;
+  }
+
+  .hero-description {
+    font-size: 1rem;
+  }
+
+  .timeline::before {
+    left: 10px;
+  }
+
+  .timeline-item {
+    padding-left: 35px;
+  }
+
+  .timeline-dot {
+    left: 1px;
+    top: 20px;
+    width: 18px;
+    height: 18px;
+  }
+
+  .timeline-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .role-meta {
+    align-items: flex-start;
+  }
+
+  .project-title {
+    padding-right: 0;
+    font-size: 1.35rem;
+  }
+
+  .project-badge {
+    position: static;
+    display: inline-block;
+    margin-bottom: 1rem;
+  }
+
+  .project-content {
+    padding: 1.5rem;
+  }
+
+  .project-highlights {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .stack-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
     justify-content: center;
   }
-  .section__text__p2 {
-    font-size: 1.25rem;
+}
+
+@media screen and (max-width: 576px) {
+  .hero-title {
+    font-size: 1.85rem;
   }
-  .title {
-    font-size: 2rem;
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
   }
-  .text-container {
-    text-align: justify;
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .p-stat-val {
+    font-size: 1.15rem;
   }
 }
