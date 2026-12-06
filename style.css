@@ -1326,3 +1326,6 @@ html.has-cursor button {
   transform: scaleX(0);
   transform-origin: left center;
 }
+
+.site-footer .footer-sep { margin: 0 .5em; opacity: .5; }
+.site-footer .photo-credit i { color: #ff8a63; margin-right: .3em; }
