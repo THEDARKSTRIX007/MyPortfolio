@@ -3,82 +3,99 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Priyanshu Singh | Java Full Stack & GenAI Engineer</title>
+  <title>Priyanshu Singh | Backend Engineer · Java, Spring Boot &amp; GenAI</title>
   <meta name="description"
-    content="Portfolio of Priyanshu Singh, Java Full Stack Developer with 3 years of experience building cloud-native microservices, IoT telemetry solutions, government platforms, and production GenAI systems." />
+    content="Priyanshu Singh is a Backend Engineer working with Java, Spring Boot and GenAI. 3+ years building microservices, REST APIs, AWS deployments and LangChain/RAG features that run in production." />
+  <link rel="canonical" href="https://thedarkstrix007.github.io/MyPortfolio/" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 
-  <!-- Open Graph Meta Tags -->
-  <meta property="og:title" content="Priyanshu Singh | Java Full Stack & GenAI Engineer" />
-  <meta property="og:description"
-    content="Java Full Stack Developer with 3 years of experience shipping production backend services, cloud systems, and GenAI applications." />
+  <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website" />
+  <meta property="og:title" content="Priyanshu Singh | Backend Engineer · Java, Spring Boot &amp; GenAI" />
+  <meta property="og:description"
+    content="Java backends and GenAI features that run in production: Spring Boot microservices, REST APIs, AWS, LangChain/RAG." />
+  <meta property="og:url" content="https://thedarkstrix007.github.io/MyPortfolio/" />
+  <meta property="og:image" content="https://thedarkstrix007.github.io/MyPortfolio/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Priyanshu Singh | Backend Engineer · Java, Spring Boot &amp; GenAI" />
+  <meta name="twitter:description"
+    content="Java backends and GenAI features that run in production: Spring Boot microservices, REST APIs, AWS, LangChain/RAG." />
+  <meta name="twitter:image" content="https://thedarkstrix007.github.io/MyPortfolio/assets/og.png" />
 
-  <!-- Google Fonts -->
+  <!-- Motion is opt-in: the .js class (which enables hidden start states) is only added when motion is allowed,
+       and is removed again if GSAP fails to load, so content is never stuck invisible. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      d.classList.add("js");
+      // Full splash intro: once per session (storage may be blocked, so wrapped).
+      try {
+        if (!sessionStorage.getItem("pf-intro")) { sessionStorage.setItem("pf-intro", "1"); d.classList.add("splash-on"); }
+      } catch (e) { d.classList.add("splash-on"); }
+      setTimeout(function () { if (!window.__pfMotion) d.classList.remove("js"); }, 4000);
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-
-  <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-
-  <!-- GSAP & ScrollTrigger -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Flip.min.js"></script>
 
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="mediaqueries.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
 
 <body>
-  <!-- PRELOADER REVEAL SCREEN -->
-  <div id="reveal-screen">
-    <div class="split-bg split-top"></div>
-    <div class="split-bg split-bottom"></div>
-    <div class="reveal-name-container" id="reveal-name-container">
-      <span class="logo-name">PRIYANSHU SINGH</span>
-      <span class="logo-title">Full Stack Developer</span>
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash-panel splash-panel--top"></div>
+    <div class="splash-panel splash-panel--bottom"></div>
+    <div class="splash-content">
+      <div class="splash-name"><span class="splash-line">PRIYANSHU</span><span class="splash-line">SINGH</span></div>
+      <p class="splash-sub">Backend Engineer · Java, Spring Boot &amp; GenAI</p>
     </div>
+    <div class="splash-loader"><span class="splash-count">000</span><span class="splash-bar"><i></i></span></div>
   </div>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="fixed-bg" aria-hidden="true"></div>
+  <div class="vignette-overlay" aria-hidden="true"></div>
+  <div id="cursor-glow" aria-hidden="true"></div>
 
-  <!-- CINEMATIC FIXED BACKGROUNDS -->
-  <div class="fixed-bg bg-minimal-ascii" id="bg-silk"></div>
-  <div class="fixed-bg bg-minimal-rock" id="bg-space"></div>
-  <div class="vignette-overlay"></div>
-
-  <!-- NEON CURSOR SPOTLIGHT -->
-  <div id="cursor-glow"></div>
-
-  <!-- NAVIGATION BAR -->
   <header id="navbar">
-    <nav class="nav-container">
-      <a href="#hero" class="logo" id="nav-logo-target">
-        <span class="logo-name">PRIYANSHU SINGH</span>
-        <span class="logo-title">Full Stack Developer</span>
+    <nav class="nav-container" aria-label="Primary">
+      <a href="#hero" class="logo">
+        <span class="logo-name">Priyanshu Singh</span>
+        <span class="logo-title">Backend Engineer · Java, Spring Boot &amp; GenAI</span>
       </a>
       <ul class="nav-links" id="nav-links">
-        <li><a href="#experience">EXPERIENCE</a></li>
-        <li><a href="#projects">PROJECTS</a></li>
-        <li><a href="#stack">TECH STACK</a></li>
-        <li><a href="#about">ABOUT</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#stack">Tech stack</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
         <li class="mobile-resume-item">
-          <a href="https://drive.google.com/file/d/1AiwpQi-du5VHG3As2dyECZokObHVetlH/view?usp=sharing" target="_blank"
-            class="btn btn-primary btn-sm neon-btn">
-            <i class="fa-solid fa-file-arrow-down"></i> RESUME
+          <a href="assets/Priyanshu_Singh_Resume.pdf" download class="btn btn-primary btn-sm neon-btn">
+            <i class="fa-solid fa-file-arrow-down"></i> Resume
           </a>
         </li>
       </ul>
       <div class="nav-cta">
-        <a href="https://drive.google.com/file/d/1AiwpQi-du5VHG3As2dyECZokObHVetlH/view?usp=sharing" target="_blank"
-          class="btn btn-primary btn-sm neon-btn">
-          <i class="fa-solid fa-file-arrow-down"></i> RESUME
+        <a href="assets/Priyanshu_Singh_Resume.pdf" download class="btn btn-primary btn-sm neon-btn">
+          <i class="fa-solid fa-file-arrow-down"></i> Resume
         </a>
       </div>
-      <button class="hamburger-icon" id="hamburger-toggle" aria-label="Toggle navigation menu">
+      <button class="hamburger-icon" id="hamburger-toggle" aria-label="Toggle navigation menu" aria-expanded="false"
+        aria-controls="nav-links">
         <span class="hamburger-bar"></span>
         <span class="hamburger-bar"></span>
         <span class="hamburger-bar"></span>
@@ -88,459 +105,423 @@
 
   <main id="main-content">
 
-    <!-- SCENE 1: HERO (PINNED ZOOM) -->
-    <section id="hero" class="panel hero-panel">
-      <div class="hero-zoom-wrapper" id="hero-zoom-wrapper">
-        <div class="hero-content">
-          <div class="hero-badge animate-pulse-badge">
-            <span class="pulse-dot"></span> JAVA FULL STACK &bull; 3 YEARS EXP &bull; PRODUCTION SYSTEMS
-          </div>
-          <h1 class="hero-title" id="hero-title-main">
-            ENGINEERING <span class="neon-text">CLOUD MICROSERVICES</span><br />&amp; <span class="neon-text-alt">GENAI
-              SYSTEMS</span>
-          </h1>
-          <p class="hero-description" id="hero-desc">
-            Full Stack Developer specializing in Java, Spring Boot, microservices, time-series telemetry
-            (Apache IoTDB), cloud infrastructure (AWS/GCP), and production GenAI pipelines. Scaling systems to 100K+
-            users across 20+ countries.
-          </p>
+    <!-- HERO -->
+    <section id="hero" class="hero-panel">
+      <div class="ambient" aria-hidden="true">
+        <div class="ambient-orbs">
+          <span class="orb orb-1"></span>
+          <span class="orb orb-2"></span>
+        </div>
+        <div class="ambient-stars"><canvas id="starfield"></canvas></div>
+      </div>
+      <div class="container hero-content">
+        <p class="hero-kicker"><span class="pulse-dot"></span> Backend Engineer · Java, Spring Boot &amp; GenAI</p>
+        <h1 class="hero-title">I build Java backends and <span class="neon-text">GenAI features</span> that run in
+          production.</h1>
+        <p class="hero-description">
+          Spring Boot microservices, REST APIs, AWS and LangChain/RAG. Currently at Daikin (Conserve It).
+        </p>
+        <div class="hero-actions">
+          <a href="https://github.com/THEDARKSTRIX007" target="_blank" rel="noopener" class="btn btn-icon border-btn"
+            aria-label="GitHub profile"><i class="fa-brands fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/priyanshu-singh-java/" target="_blank" rel="noopener"
+            class="btn btn-icon border-btn" aria-label="LinkedIn profile"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="assets/Priyanshu_Singh_Resume.pdf" download class="btn btn-primary neon-btn"><i
+              class="fa-solid fa-file-arrow-down"></i> Resume</a>
+          <a href="mailto:singhvishal.vs60@gmail.com" class="btn btn-secondary border-btn"><i
+              class="fa-regular fa-envelope"></i> Email</a>
+        </div>
 
-          <div class="hero-actions" id="hero-actions">
-            <a href="https://github.com/THEDARKSTRIX007" target="_blank" class="btn btn-icon neon-icon"
-              aria-label="GitHub Profile">
-              <i class="fa-brands fa-github"></i>
-            </a>
-            <a href="https://www.linkedin.com/in/priyanshu-singh-b36144222/" target="_blank"
-              class="btn btn-icon neon-icon" aria-label="LinkedIn Profile">
-              <i class="fa-brands fa-linkedin-in"></i>
-            </a>
+        <div class="hero-metrics">
+          <div class="metric-card spotlight-card">
+            <div class="metric-value">3+ yrs</div>
+            <div class="metric-label">Professional experience</div>
           </div>
-
-          <!-- KEY METRICS BANNER -->
-          <div class="hero-metrics" id="hero-metrics">
-            <div class="metric-card spotlight-card">
-              <div class="metric-value counter">3+ YRS</div>
-              <div class="metric-label">Industry Experience</div>
-            </div>
-            <div class="metric-card spotlight-card">
-              <div class="metric-value counter">75+</div>
-              <div class="metric-label">REST APIs Delivered</div>
-            </div>
-            <div class="metric-card spotlight-card">
-              <div class="metric-value counter">100K+</div>
-              <div class="metric-label">Users Served</div>
-            </div>
-            <div class="metric-card spotlight-card">
-              <div class="metric-value counter">20+</div>
-              <div class="metric-label">Countries Deployed</div>
-            </div>
+          <div class="metric-card spotlight-card">
+            <div class="metric-value">20+</div>
+            <div class="metric-label">Countries deployed</div>
+            <div class="metric-system">Daikin building management</div>
+          </div>
+          <div class="metric-card spotlight-card">
+            <div class="metric-value">100K+</div>
+            <div class="metric-label">Registered users</div>
+            <div class="metric-system">Kerala Krishihub</div>
+          </div>
+          <div class="metric-card spotlight-card">
+            <div class="metric-value">50M+</div>
+            <div class="metric-label">Records modelled</div>
+            <div class="metric-system">APAIMS 2.0</div>
           </div>
         </div>
-      </div>
-      <div class="scroll-indicator" id="scroll-indicator">
-        SCROLL TO EXPLORE <br />
-        <i class="fa-solid fa-chevron-down"></i>
       </div>
     </section>
 
-    <!-- SCENE 2: EXPERIENCE (HORIZONTAL SCROLL) -->
-    <section id="experience" class="panel horizontal-panel">
-      <div class="horizontal-header" id="exp-header">
-        <span class="section-subtitle">// CAREER TRACK</span>
-        <h2 class="section-title">PROFESSIONAL EXPERIENCE</h2>
-      </div>
-
-      <div class="horizontal-scroll-container" id="horizontal-container">
-        <!-- CARD 1: DAIKIN -->
-        <div class="horizontal-item spotlight-card exp-card">
-          <div class="timeline-header">
-            <div>
-              <span class="company-name">DAIKIN INDIA</span>
-              <h3 class="role-title">Full Stack Developer</h3>
-            </div>
-            <div class="role-meta">
-              <span class="badge badge-current">CURRENT ROLE</span>
-              <span class="role-period">Feb 2026 &ndash; Present</span>
-            </div>
-          </div>
-          <div class="timeline-body">
-            <p class="role-summary">Engineering backend microservices for Daikin Global Products deployed across 20+
-              countries.</p>
-            <ul class="achievement-list">
-              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> <strong>Telemetry Storage:</strong> Apache IoTDB
-                replacing AWS Athena, accelerating queries 2&ndash;5x.</li>
-              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> <strong>Cloud Architecture:</strong> Spring Boot
-                REST APIs with Neo4j &amp; PostgreSQL on AWS ECS/EC2.</li>
-              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> <strong>GenAI Workflows:</strong> LangChain with AWS
-                Bedrock for energy optimization.</li>
-            </ul>
-            <div class="tech-tags">
-              <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Apache
-                IoTDB</span><span class="tag">AWS Bedrock</span>
-            </div>
-          </div>
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">// Career</span>
+          <h2 class="section-title">Experience</h2>
         </div>
 
-        <!-- CARD 2: VASSARLABS -->
-        <div class="horizontal-item spotlight-card exp-card">
-          <div class="timeline-header">
-            <div>
-              <span class="company-name">VASSARLABS</span>
-              <h3 class="role-title">Full Stack Developer</h3>
+        <div class="exp-list">
+          <div class="exp-line" aria-hidden="true"><span></span></div>
+          <article class="spotlight-card exp-card reveal">
+            <div class="timeline-header">
+              <div>
+                <span class="company-name">Daikin India &ndash; Conserve It (Daikin Group)</span>
+                <h3 class="role-title">Senior Executive (Full Stack Developer)</h3>
+              </div>
+              <div class="role-meta">
+                <span class="role-period">Feb 2026 &ndash; Present</span>
+                <span class="role-location">Gurugram, India</span>
+              </div>
             </div>
-            <div class="role-meta">
-              <span class="role-period">Dec 2023 &ndash; Jan 2026</span>
-              <span class="role-location">Hyderabad, India</span>
-            </div>
-          </div>
-          <div class="timeline-body">
-            <p class="role-summary">Engineered systems for government platforms and enterprise clients.</p>
             <ul class="achievement-list">
-              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> <strong>API Development:</strong> REST APIs (Spring
-                Boot), cutting response times significantly.</li>
-              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> <strong>GenAI Systems:</strong> LangChain &amp; RAG
-                chatbots benchmarking OpenAI/Anthropic.</li>
-              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> <strong>DevOps:</strong> Production stability
-                enhancements via JUnit/Mockito &amp; Docker/Jenkins.</li>
+              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> Build Spring Boot microservices and REST APIs for
+                a cloud-native Building Management System deployed in 20+ countries.</li>
+              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> Replaced AWS Athena with an Apache IoTDB time-series
+                store for building telemetry, improving query performance 2&ndash;5x and cutting storage and query
+                costs by ~10x.</li>
+              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> Model relational data in PostgreSQL and graph data in
+                Neo4j; deploy containerised services on AWS ECS and EC2.</li>
+              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> Integrated LangChain with AWS Bedrock for LLM-powered
+                energy-optimisation recommendations while maintaining 99%+ service availability.</li>
             </ul>
             <div class="tech-tags">
-              <span class="tag">Java</span><span class="tag">Angular</span><span class="tag">LangChain</span><span
-                class="tag">PostgreSQL</span>
+              <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Apache IoTDB</span><span
+                class="tag">PostgreSQL</span><span class="tag">Neo4j</span><span class="tag">AWS</span><span
+                class="tag">LangChain</span><span class="tag">React</span>
             </div>
-          </div>
-        </div>
+          </article>
 
-        <!-- SPACER FOR SMOOTH HORIZONTAL EXIT -->
-        <div class="horizontal-item spacer-item"></div>
+          <article class="spotlight-card exp-card reveal">
+            <div class="timeline-header">
+              <div>
+                <span class="company-name">VassarLabs</span>
+                <h3 class="role-title">SDE 1</h3>
+              </div>
+              <div class="role-meta">
+                <span class="role-period">Dec 2023 &ndash; Jan 2026</span>
+                <span class="role-location">Hyderabad, India</span>
+              </div>
+            </div>
+            <ul class="achievement-list">
+              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> Designed and built 20+ Spring Boot and JPA/Hibernate
+                REST APIs across 3 production projects; query tuning and caching cut response times on key endpoints by
+                ~10&ndash;15%.</li>
+              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> Built 8+ Angular and React frontend modules end to end
+                and owned production UI bug fixes.</li>
+              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> Introduced JUnit/Mockito unit testing; containerised
+                services with Docker and automated CI/CD pipelines with Jenkins.</li>
+              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> Built GenAI pipelines (chatbots, AI agents) with
+                LangChain and RAG; benchmarked OpenAI, Anthropic and Google models on latency, cost and accuracy.</li>
+            </ul>
+            <div class="tech-tags">
+              <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Angular</span><span
+                class="tag">React</span><span class="tag">Docker</span><span class="tag">Jenkins</span><span
+                class="tag">LangChain</span>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- SCENE 3: PROJECTS (HORIZONTAL) -->
-    <section id="projects" class="panel horizontal-panel projects-horizontal-panel">
-      <div class="section-header fixed-header">
-        <span class="section-subtitle">// WHAT I'VE BUILT</span>
-        <h2 class="section-title">PROJECTS</h2>
-      </div>
-
-      <div class="horizontal-scroll-container projects-horizontal-container">
-
-        <!-- PROJECT 1 -->
-        <div class="horizontal-card project-card-h spotlight-card">
-          <div class="project-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> FEATURED GENAI SYSTEM</div>
-          <div class="project-main-info">
-            <h3 class="project-title">AgriGenAI Chatbot &bull; Digital Farm Assistant</h3>
-            <p class="project-subtitle">Production GenAI chatbot providing real-time agricultural guidance</p>
-            <div class="project-highlights">
-              <div class="p-stat"><span class="p-stat-val">5,000+</span><span class="p-stat-lbl">Daily Farmers</span>
-              </div>
-              <div class="p-stat"><span class="p-stat-val">~30%</span><span class="p-stat-lbl">Cost Cut</span></div>
-              <div class="p-stat"><span class="p-stat-val">&lt;2s</span><span class="p-stat-lbl">Latency</span></div>
-            </div>
-            <div class="project-description">
-              <p>Designed an end-to-end LangChain + RAG chatbot. Fine-tuned LLaMA models using LoRA/qLoRA. Implemented
-                dynamic query routing across frontier models (OpenAI, Anthropic, AWS Bedrock) cutting total inference
-                costs by 30%.</p>
-            </div>
-            <div class="project-tech-stack">
-              <span class="tech-pill">Python</span><span class="tech-pill">LangChain</span><span
-                class="tech-pill">LLaMA</span><span class="tech-pill">AWS Bedrock</span>
-            </div>
-          </div>
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">// Work</span>
+          <h2 class="section-title">Projects</h2>
         </div>
 
-        <!-- PROJECT 2 -->
-        <div class="horizontal-card project-card-h spotlight-card">
-          <div class="project-badge"><i class="fa-solid fa-database"></i> STATEWIDE GIS &amp; BACKEND</div>
-          <div class="project-main-info">
-            <h3 class="project-title">APAIMS 2.0 &bull; Govt of Andhra Pradesh</h3>
-            <p class="project-subtitle">Scalable backend and GIS platform for statewide agricultural data</p>
+        <div class="projects-grid">
+          <article class="spotlight-card project-card reveal">
+            <div class="project-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> GenAI</div>
+            <h3 class="project-title">AgriGenAI &ndash; GenAI Farm Assistant</h3>
             <div class="project-highlights">
-              <div class="p-stat"><span class="p-stat-val">50M+</span><span class="p-stat-lbl">Records</span></div>
-              <div class="p-stat"><span class="p-stat-val">35+</span><span class="p-stat-lbl">REST APIs</span></div>
-              <div class="p-stat"><span class="p-stat-val">25%</span><span class="p-stat-lbl">Latency Cut</span></div>
-            </div>
-            <div class="project-description">
-              <p>Built REST APIs using Spring Boot. Designed partitioning for 50M+ records utilizing Cassandra for
-                telemetry and PostgreSQL for relational data. Architected GeoServer GIS layers.</p>
-            </div>
-            <div class="project-tech-stack">
-              <span class="tech-pill">Spring Boot</span><span class="tech-pill">PostgreSQL</span><span
-                class="tech-pill">Cassandra</span><span class="tech-pill">GeoServer</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- PROJECT 3 -->
-        <div class="horizontal-card project-card-h spotlight-card">
-          <div class="project-badge"><i class="fa-solid fa-users"></i> ENTERPRISE WEB PORTAL</div>
-          <div class="project-main-info">
-            <h3 class="project-title">Kerala Krishihub &bull; Govt of Kerala</h3>
-            <p class="project-subtitle">Web platform serving 100,000+ farmers and agricultural officials</p>
-            <div class="project-highlights">
-              <div class="p-stat"><span class="p-stat-val">100K+</span><span class="p-stat-lbl">Users</span></div>
-              <div class="p-stat"><span class="p-stat-val">RBAC</span><span class="p-stat-lbl">Security</span></div>
-              <div class="p-stat"><span class="p-stat-val">40+</span><span class="p-stat-lbl">APIs Integrated</span>
+              <div class="p-stat"><span class="p-stat-val">1,000+</span><span class="p-stat-lbl">farmers daily</span>
               </div>
+              <div class="p-stat"><span class="p-stat-val">~15&ndash;20%</span><span class="p-stat-lbl">lower
+                  inference cost</span></div>
             </div>
-            <div class="project-description">
-              <p>Engineered a government-backed E-Marketplace. Implemented role-based authentication with distinct
-                user permission tiers, created dynamic data grid tables, and optimized frontend rendering.</p>
+            <p class="project-description">Deployed a LangChain + RAG chatbot serving 1,000+ farmers daily. Fine-tuned
+              LLaMA 3.3 with LoRA/QLoRA and routed each query type to the cheapest model that answered it well.</p>
+            <div class="project-tech-stack">
+              <span class="tech-pill">Python</span><span class="tech-pill">Django</span><span
+                class="tech-pill">LangChain</span><span class="tech-pill">RAG</span><span
+                class="tech-pill">LLaMA 3.3</span><span class="tech-pill">Pinecone</span><span class="tech-pill">AWS
+                Bedrock</span><span class="tech-pill">GCP</span>
             </div>
+            <p class="project-note"><i class="fa-solid fa-lock"></i> Client / government system &mdash; code not public
+            </p>
+          </article>
+
+          <article class="spotlight-card project-card reveal">
+            <div class="project-badge"><i class="fa-solid fa-database"></i> Government of Andhra Pradesh</div>
+            <h3 class="project-title">APAIMS 2.0 &ndash; Agriculture Platform</h3>
+            <div class="project-highlights">
+              <div class="p-stat"><span class="p-stat-val">50M+</span><span class="p-stat-lbl">records modelled</span>
+              </div>
+              <div class="p-stat"><span class="p-stat-val">20+</span><span class="p-stat-lbl">REST APIs</span></div>
+            </div>
+            <p class="project-description">Built and optimised 20+ Spring Boot REST APIs and refactored legacy
+              endpoints for faster responses and fewer server errors. Designed partitioning and indexing across
+              PostgreSQL and Cassandra, with Cassandra for write-heavy data and PostgreSQL for relational data.</p>
+            <div class="project-tech-stack">
+              <span class="tech-pill">Spring Boot</span><span class="tech-pill">Hibernate</span><span
+                class="tech-pill">JDBC</span><span class="tech-pill">PostgreSQL</span><span
+                class="tech-pill">Cassandra</span><span class="tech-pill">GeoServer</span><span
+                class="tech-pill">Docker</span><span class="tech-pill">Jenkins</span>
+            </div>
+            <p class="project-note"><i class="fa-solid fa-lock"></i> Client / government system &mdash; code not public
+            </p>
+          </article>
+
+          <article class="spotlight-card project-card reveal">
+            <div class="project-badge"><i class="fa-solid fa-users"></i> Government of Kerala</div>
+            <h3 class="project-title">Kerala Krishihub &ndash; Agriculture Portal</h3>
+            <div class="project-highlights">
+              <div class="p-stat"><span class="p-stat-val">100K+</span><span class="p-stat-lbl">registered users</span>
+              </div>
+              <div class="p-stat"><span class="p-stat-val">5</span><span class="p-stat-lbl">core modules</span></div>
+            </div>
+            <p class="project-description">Developed 5 core modules including a government-backed e-marketplace for
+              100,000+ registered users. Implemented role-based access control for 4 user roles and integrated the
+              backend APIs.</p>
             <div class="project-tech-stack">
               <span class="tech-pill">Spring Boot</span><span class="tech-pill">Angular</span><span
-                class="tech-pill">TypeScript</span><span class="tech-pill">HTML5/CSS3</span>
+                class="tech-pill">TypeScript</span><span class="tech-pill">HTML/CSS</span><span
+                class="tech-pill">Bitbucket</span><span class="tech-pill">Jira</span>
             </div>
-          </div>
-        </div>
+            <p class="project-note"><i class="fa-solid fa-lock"></i> Client / government system &mdash; code not public
+            </p>
+          </article>
 
-        <!-- SPACER -->
-        <div class="horizontal-item spacer-item"></div>
+          <article class="spotlight-card project-card reveal">
+            <div class="project-badge"><i class="fa-solid fa-building"></i> Personal project</div>
+            <h3 class="project-title">Building Management System</h3>
+            <div class="project-highlights">
+              <div class="p-stat"><span class="p-stat-val">10s</span><span class="p-stat-lbl">scheduled
+                  recalculation</span></div>
+              <div class="p-stat"><span class="p-stat-val">&plusmn;0.5&deg;C</span><span class="p-stat-lbl">tolerance
+                  zone</span></div>
+            </div>
+            <p class="project-description">Full-stack app that manages rooms in a building, tracks their temperatures
+              and automatically sets heating/cooling status against a central requested temperature. A Spring Boot
+              scheduled task re-evaluates every room each 10 seconds; the Next.js UI refreshes every 5 seconds and
+              supports search and filtering. Runs end to end with Docker Compose.</p>
+            <div class="project-tech-stack">
+              <span class="tech-pill">Java 17</span><span class="tech-pill">Spring Boot</span><span
+                class="tech-pill">PostgreSQL</span><span class="tech-pill">Next.js</span><span
+                class="tech-pill">Tailwind CSS</span><span class="tech-pill">Docker Compose</span>
+            </div>
+            <p class="project-note"><a href="https://github.com/THEDARKSTRIX007/Building-Management-System"
+                target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> View code on GitHub</a></p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- ENDLESS TICKER MARQUEE REEL -->
-    <div class="marquee-wrapper">
-      <div class="marquee-track">
-        <span>JAVA</span> <span class="bullet">&bull;</span>
-        <span>SPRING BOOT</span> <span class="bullet">&bull;</span>
-        <span>APACHE IOTDB</span> <span class="bullet">&bull;</span>
-        <span>AWS BEDROCK</span> <span class="bullet">&bull;</span>
-        <span>LANGCHAIN &amp; RAG</span> <span class="bullet">&bull;</span>
-        <span>POSTGRESQL</span> <span class="bullet">&bull;</span>
-        <span>DOCKER</span> <span class="bullet">&bull;</span>
-        <span>REACT &amp; ANGULAR</span> <span class="bullet">&bull;</span>
-        <span>CASSANDRA</span> <span class="bullet">&bull;</span>
-        <span>LLAMA</span> <span class="bullet">&bull;</span>
-        <span>NEO4J</span> <span class="bullet">&bull;</span>
-        <span>JAVA</span> <span class="bullet">&bull;</span>
-        <span>SPRING BOOT</span> <span class="bullet">&bull;</span>
-        <span>APACHE IOTDB</span> <span class="bullet">&bull;</span>
-        <span>AWS BEDROCK</span> <span class="bullet">&bull;</span>
-        <span>LANGCHAIN &amp; RAG</span> <span class="bullet">&bull;</span>
-        <span>POSTGRESQL</span> <span class="bullet">&bull;</span>
-        <span>DOCKER</span> <span class="bullet">&bull;</span>
-        <span>REACT &amp; ANGULAR</span> <span class="bullet">&bull;</span>
-        <span>CASSANDRA</span> <span class="bullet">&bull;</span>
-        <span>LLAMA</span> <span class="bullet">&bull;</span>
-        <span>NEO4J</span> <span class="bullet">&bull;</span>
+    <!-- TECH MARQUEE -->
+    <section class="marquee" aria-hidden="true">
+      <div class="marquee-band">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span class="marquee-item">Java</span><span class="marquee-sep">&middot;</span>
+            <span class="marquee-item">Spring Boot</span><span class="marquee-sep">&middot;</span>
+            <span class="marquee-item">LangChain</span><span class="marquee-sep">&middot;</span>
+            <span class="marquee-item">AWS Bedrock</span><span class="marquee-sep">&middot;</span>
+            <span class="marquee-item">PostgreSQL</span><span class="marquee-sep">&middot;</span>
+            <span class="marquee-item">Apache IoTDB</span><span class="marquee-sep">&middot;</span>
+            <span class="marquee-item">React</span><span class="marquee-sep">&middot;</span>
+            <span class="marquee-item">Docker</span><span class="marquee-sep">&middot;</span>
+            <span class="marquee-item">Neo4j</span><span class="marquee-sep">&middot;</span>
+            <span class="marquee-item">Cassandra</span><span class="marquee-sep">&middot;</span>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <!-- SCENE 4: TECH STACK & ABOUT (STANDARD SCROLL WITH FADE-INS) -->
-    <section id="stack" class="panel stack-about-panel">
-      <div class="container fade-in-section">
+    <!-- TECH STACK -->
+    <section id="stack" class="section">
+      <div class="container">
         <div class="section-header">
-          <span class="section-subtitle">// TECHNICAL TOOLKIT</span>
-          <h2 class="section-title">ENGINEERING STACK</h2>
+          <span class="section-subtitle">// Toolkit</span>
+          <h2 class="section-title">Tech stack</h2>
         </div>
         <div class="stack-grid">
-          <div class="stack-card spotlight-card">
-            <div class="stack-card-header">
-              <i class="fa-solid fa-server stack-icon"></i>
-              <h3>Backend &amp; APIs</h3>
+          <div class="stack-card spotlight-card reveal">
+            <div class="stack-card-header"><i class="fa-solid fa-code stack-icon"></i>
+              <h3>Languages</h3>
             </div>
             <ul class="stack-list">
-              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> Java, Spring Boot</li>
-              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> RESTful APIs, Hibernate/JPA</li>
-              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> Keycloak IAM, GeoServer</li>
+              <li>Java (8/11/17/21)</li>
+              <li>SQL</li>
+              <li>TypeScript</li>
+              <li>JavaScript</li>
+              <li>Python</li>
             </ul>
           </div>
-          <div class="stack-card spotlight-card">
-            <div class="stack-card-header">
-              <i class="fa-solid fa-brain stack-icon"></i>
-              <h3>GenAI &amp; AI Systems</h3>
+          <div class="stack-card spotlight-card reveal">
+            <div class="stack-card-header"><i class="fa-solid fa-server stack-icon"></i>
+              <h3>Backend</h3>
             </div>
             <ul class="stack-list">
-              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> LangChain, RAG Architecture</li>
-              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> LLaMA Fine-Tuning &amp; LoRA</li>
-              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> AWS Bedrock, OpenAI APIs</li>
+              <li>Spring Boot</li>
+              <li>Spring Security</li>
+              <li>JPA/Hibernate</li>
+              <li>Microservices</li>
+              <li>RESTful APIs</li>
+              <li>Keycloak</li>
+              <li>JUnit &amp; Mockito</li>
             </ul>
           </div>
-          <div class="stack-card spotlight-card">
-            <div class="stack-card-header">
-              <i class="fa-solid fa-database stack-icon"></i>
-              <h3>Databases &amp; Cloud</h3>
+          <div class="stack-card spotlight-card reveal">
+            <div class="stack-card-header"><i class="fa-solid fa-display stack-icon"></i>
+              <h3>Frontend</h3>
             </div>
             <ul class="stack-list">
-              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> PostgreSQL, Apache IoTDB</li>
-              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> Cassandra, Neo4j, Pinecone</li>
-              <li><i class="fa-solid fa-bolt neon-icon-sm"></i> AWS (EKS, S3, ECS, EC2), Docker</li>
+              <li>React</li>
+              <li>Angular</li>
+              <li>Tailwind CSS</li>
+              <li>Material UI</li>
+            </ul>
+          </div>
+          <div class="stack-card spotlight-card reveal">
+            <div class="stack-card-header"><i class="fa-solid fa-cloud stack-icon"></i>
+              <h3>Cloud &amp; DevOps</h3>
+            </div>
+            <ul class="stack-list">
+              <li>AWS (ECS, EC2, EKS, S3, Bedrock)</li>
+              <li>GCP</li>
+              <li>Docker</li>
+              <li>Jenkins CI/CD</li>
+              <li>Linux</li>
+            </ul>
+          </div>
+          <div class="stack-card spotlight-card reveal">
+            <div class="stack-card-header"><i class="fa-solid fa-database stack-icon"></i>
+              <h3>Databases</h3>
+            </div>
+            <ul class="stack-list">
+              <li>PostgreSQL</li>
+              <li>Cassandra</li>
+              <li>MongoDB</li>
+              <li>Neo4j</li>
+              <li>Apache IoTDB</li>
+              <li>Pinecone</li>
+            </ul>
+          </div>
+          <div class="stack-card spotlight-card reveal">
+            <div class="stack-card-header"><i class="fa-solid fa-brain stack-icon"></i>
+              <h3>GenAI</h3>
+            </div>
+            <ul class="stack-list">
+              <li>LangChain</li>
+              <li>RAG</li>
+              <li>LLM integration (OpenAI, Anthropic, AWS Bedrock)</li>
+              <li>LoRA/QLoRA fine-tuning</li>
+            </ul>
+          </div>
+          <div class="stack-card spotlight-card reveal">
+            <div class="stack-card-header"><i class="fa-solid fa-screwdriver-wrench stack-icon"></i>
+              <h3>Tools &amp; practices</h3>
+            </div>
+            <ul class="stack-list">
+              <li>Git</li>
+              <li>Jira</li>
+              <li>Agile/Scrum</li>
             </ul>
           </div>
         </div>
       </div>
+    </section>
 
-      <div id="about" class="container fade-in-section" style="margin-top: 8rem;">
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="container">
         <div class="about-wrapper">
           <div class="about-image-container">
             <div class="about-img-frame spotlight-card">
-              <img src="./assets/Profile.png" alt="Priyanshu Singh Professional Photo" class="about-img" />
+              <img src="assets/Profile.jpg" alt="Priyanshu Singh, professional photo" class="about-img" width="787"
+                height="1000" loading="lazy" />
             </div>
           </div>
           <div class="about-text-container">
-            <span class="section-subtitle">// BACKGROUND</span>
-            <h2 class="section-title">ABOUT PRIYANSHU</h2>
+            <span class="section-subtitle">// Background</span>
+            <h2 class="section-title">About</h2>
             <p class="about-paragraph">
-              I am a <strong>Java Full Stack Developer</strong> with 3 years of industry experience engineering
-              production backend services, cloud-native microservices, data modeling, and GenAI integrations.
+              I am a <strong>Backend Engineer</strong> (Java, Spring Boot &amp; GenAI) with 3+ years of experience
+              building and deploying cloud-native microservices on AWS with Java 17, Spring Security and
+              JPA/Hibernate, plus React and Angular where a feature needs a UI.
             </p>
             <p class="about-paragraph">
-              My work spans IoT Building Management Systems deployed across 20+ countries, government agricultural
-              platforms serving over 100,000 registered users, GIS mapping layers, and production LLM pipelines
-              fine-tuned for specialized domains.
+              My work spans a Building Management System deployed in 20+ countries, government agriculture platforms
+              (one with 100,000+ registered users), and GenAI applications built on LangChain and RAG. I care about
+              backend architecture, SQL and NoSQL data modelling, performance, and owning a feature end to end.
             </p>
-            <div class="contact-cards-grid mt-2">
-              <button id="copy-email-btn" class="btn btn-primary neon-btn" data-email="singhvishal.vs60@gmail.com">
-                <i class="fa-regular fa-copy"></i> COPY EMAIL
-              </button>
-              <a href="mailto:singhvishal.vs60@gmail.com" class="btn btn-secondary border-btn">SEND EMAIL <i
-                  class="fa-solid fa-arrow-right"></i></a>
-              <a href="https://www.linkedin.com/in/priyanshu-singh-b36144222/" target="_blank"
-                class="btn btn-secondary border-btn">LINKEDIN <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ENGINEERING IMPACT BENCHMARKS -->
-      <div class="container fade-in-section" style="margin-top: 6rem;">
-        <div class="section-header">
-          <span class="section-subtitle">// EMPIRICAL RESULTS</span>
-          <h2 class="section-title">ENGINEERING BENCHMARKS</h2>
-        </div>
-        <div class="benchmarks-grid">
-
-          <div class="benchmark-card spotlight-card">
-            <div class="benchmark-header">
-              <div>
-                <h3 class="benchmark-title">Telemetry Storage Speedup</h3>
-                <span class="benchmark-sub">Apache IoTDB vs AWS Athena</span>
-              </div>
-              <span class="benchmark-badge">4.7x Faster</span>
-            </div>
-            <div class="chart-container">
-              <div class="bar-group">
-                <div class="bar-label"><span>AWS Athena Baseline</span><span>5,200 ms</span></div>
-                <div class="bar-track">
-                  <div class="bar-fill fill-muted" style="width: 100%;"></div>
-                </div>
-              </div>
-              <div class="bar-group">
-                <div class="bar-label"><span>Apache IoTDB (Optimized)</span><span>1,100 ms</span></div>
-                <div class="bar-track">
-                  <div class="bar-fill fill-accent" data-width="21%"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="benchmark-card spotlight-card">
-            <div class="benchmark-header">
-              <div>
-                <h3 class="benchmark-title">REST API Response Latency</h3>
-                <span class="benchmark-sub">Spring Boot Microservices Optimization</span>
-              </div>
-              <span class="benchmark-badge">37% Faster</span>
-            </div>
-            <div class="chart-container">
-              <div class="bar-group">
-                <div class="bar-label"><span>Legacy Endpoint Response</span><span>380 ms</span></div>
-                <div class="bar-track">
-                  <div class="bar-fill fill-muted" style="width: 100%;"></div>
-                </div>
-              </div>
-              <div class="bar-group">
-                <div class="bar-label"><span>Spring Boot Optimized API</span><span>240 ms</span></div>
-                <div class="bar-track">
-                  <div class="bar-fill fill-accent" data-width="63%"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="benchmark-card spotlight-card">
-            <div class="benchmark-header">
-              <div>
-                <h3 class="benchmark-title">GenAI RAG Inference Cost</h3>
-                <span class="benchmark-sub">Dynamic Model Query Routing (LangChain)</span>
-              </div>
-              <span class="benchmark-badge">35% Cost Cut</span>
-            </div>
-            <div class="chart-container">
-              <div class="bar-group">
-                <div class="bar-label"><span>Direct Frontier Model Calls</span><span>$0.040 / req</span></div>
-                <div class="bar-track">
-                  <div class="bar-fill fill-muted" style="width: 100%;"></div>
-                </div>
-              </div>
-              <div class="bar-group">
-                <div class="bar-label"><span>Dynamic Router (LLaMA 3.3 + Bedrock)</span><span>$0.026 / req</span></div>
-                <div class="bar-track">
-                  <div class="bar-fill fill-accent" data-width="65%"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- CORE COMPETENCY METERS -->
-      <div class="container fade-in-section" style="margin-top: 6rem;">
-        <div class="section-header">
-          <span class="section-subtitle">// DOMAIN PROFICIENCY</span>
-          <h2 class="section-title">SYSTEM DISTRIBUTION</h2>
-        </div>
-        <div class="skills-meters-grid">
-          <div class="meter-card spotlight-card">
-            <div class="meter-info">
-              <span class="meter-label">Backend &amp; Microservices (Java 17 / Spring Boot)</span>
-              <span class="meter-val">95%</span>
-            </div>
-            <div class="bar-track">
-              <div class="bar-fill fill-accent" data-width="95%"></div>
-            </div>
-          </div>
-          <div class="meter-card spotlight-card">
-            <div class="meter-info">
-              <span class="meter-label">GenAI &amp; RAG Pipelines (LangChain, LLaMA 3.3, Bedrock)</span>
-              <span class="meter-val">90%</span>
-            </div>
-            <div class="bar-track">
-              <div class="bar-fill fill-accent" data-width="90%"></div>
-            </div>
-          </div>
-          <div class="meter-card spotlight-card">
-            <div class="meter-info">
-              <span class="meter-label">Telemetry &amp; Time-Series Systems (IoTDB, Cassandra)</span>
-              <span class="meter-val">88%</span>
-            </div>
-            <div class="bar-track">
-              <div class="bar-fill fill-accent" data-width="88%"></div>
-            </div>
-          </div>
-          <div class="meter-card spotlight-card">
-            <div class="meter-info">
-              <span class="meter-label">Databases &amp; Cloud (PostgreSQL, Neo4j, AWS, Docker)</span>
-              <span class="meter-val">85%</span>
-            </div>
-            <div class="bar-track">
-              <div class="bar-fill fill-accent" data-width="85%"></div>
-            </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- EDUCATION -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">// Education</span>
+          <h2 class="section-title">Education</h2>
+        </div>
+        <div class="spotlight-card exp-card reveal">
+          <div class="timeline-header edu-header">
+            <div>
+              <span class="company-name">Raj Kumar Goel Institute of Technology, Ghaziabad</span>
+              <h3 class="role-title">B.Tech, Electronics and Communication Engineering</h3>
+            </div>
+            <div class="role-meta"><span class="role-period">2019 &ndash; 2023</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">// Contact</span>
+          <h2 class="section-title">Get in touch</h2>
+        </div>
+        <div class="spotlight-card contact-card reveal">
+          <ul class="contact-list">
+            <li><i class="fa-regular fa-envelope"></i> <a
+                href="mailto:singhvishal.vs60@gmail.com">singhvishal.vs60@gmail.com</a></li>
+            <li><i class="fa-brands fa-linkedin-in"></i> <a href="https://www.linkedin.com/in/priyanshu-singh-java/"
+                target="_blank" rel="noopener">linkedin.com/in/priyanshu-singh-java</a></li>
+            <li><i class="fa-brands fa-github"></i> <a href="https://github.com/THEDARKSTRIX007" target="_blank"
+                rel="noopener">github.com/THEDARKSTRIX007</a></li>
+            <li><i class="fa-solid fa-location-dot"></i> Gurugram, India</li>
+          </ul>
+          <div class="contact-cards-grid">
+            <button id="copy-email-btn" class="btn btn-primary neon-btn" data-email="singhvishal.vs60@gmail.com">
+              <i class="fa-regular fa-copy"></i> Copy email
+            </button>
+            <a href="mailto:singhvishal.vs60@gmail.com" class="btn btn-secondary border-btn">Send email <i
+                class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- TOAST NOTIFICATION -->
-  <div id="toast-notification" class="toast-notification" aria-live="polite">
-    <i class="fa-solid fa-circle-check toast-icon"></i>
-    <span id="toast-message">Email copied to clipboard!</span>
-  </div>
+  <footer class="site-footer">
+    <div class="container">&copy; 2026 Priyanshu Singh</div>
+  </footer>
 
-  <script src="script.js"></script>
+  <div id="toast-notification" class="toast-notification" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check toast-icon"></i>
+    <span id="toast-message">Email copied to clipboard</span>
+  </div>
 </body>
 
 </html>
