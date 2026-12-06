@@ -1,6 +1,6 @@
 # Priyanshu Singh | Portfolio
 
-Personal portfolio for Priyanshu Singh, Backend Engineer (Java, Spring Boot & GenAI).
+Personal portfolio for Priyanshu Singh, Full Stack Engineer (Java, Spring Boot & GenAI).
 
 Live: https://thedarkstrix007.github.io/MyPortfolio/
 
